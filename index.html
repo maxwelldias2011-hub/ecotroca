@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoTroca ♻️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#f4fff4;color:#333}
+header{background:linear-gradient(135deg,#2e8b57,#3cb371);color:#fff;text-align:center;padding:60px 20px}
+header h1{font-size:3.5rem;animation:flutuar 3s ease-in-out infinite}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+section{padding:40px 10%}
+.card{background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.1);margin-bottom:25px;transition:.4s}
+.card:hover{transform:translateY(-8px) scale(1.02)}
+h2{color:#2e8b57;margin-bottom:15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px}
+.botao{background:#2e8b57;color:#fff;border:none;padding:12px 25px;border-radius:8px;cursor:pointer}
+.contador-box{background:#e8f8e8;padding:15px;border-radius:10px;text-align:center;margin-bottom:20px}
+#contador{font-size:30px;font-weight:bold;color:#2e8b57}
+footer{background:#2e8b57;color:#fff;text-align:center;padding:25px}
+.confete{position:fixed;font-size:25px;pointer-events:none;animation:cair 3s linear forwards}
+@keyframes cair{from{transform:translateY(-50px);opacity:1}to{transform:translateY(100vh);opacity:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>♻️ EcoTroca</h1>
+<p>Transformando descarte em oportunidade</p>
+</header>
+
+<section>
+<div class="card"><h2>🚨 Problema</h2><p>Muitas roupas, móveis e objetos em bom estado são descartados diariamente.</p></div>
+<div class="card"><h2>💡 Solução</h2><p>Troque ou doe itens para outras pessoas e reduza o desperdício.</p></div>
+<div class="card"><h2>🚀 Comece Agora</h2>
+
+<div class="contador-box">Itens cadastrados: <span id="contador">0</span></div>
+
+<form id="cadastro">
+<input type="text" placeholder="Seu nome" required><br><br>
+<input type="email" placeholder="Seu e-mail" required><br><br>
+
+<select id="tipoAnuncio" required>
+<option value="">Selecione</option>
+<option value="doacao">Doação</option>
+<option value="troca">Troca</option>
+</select><br><br>
+
+<textarea rows="5" placeholder="Descrição do item" required></textarea><br><br>
+<button class="botao" type="submit">Cadastrar Item</button>
+</form>
+
+<p id="mensagem" style="margin-top:15px;color:green;font-weight:bold;"></p>
+</div>
+</section>
+
+<footer>
+<p>♻️ EcoTroca 2026 - Reutilizar é cuidar do planeta 🌎</p>
+</footer>
+
+<div id="notificacao" style="position:fixed;right:20px;bottom:20px;background:#2e8b57;color:white;padding:15px 20px;border-radius:10px;display:none;font-weight:bold;">
+🔔 Sua troca foi aceita!
+</div>
+
+<script>
+let totalItens = 0;
+
+document.getElementById("cadastro").addEventListener("submit", function(e){
+e.preventDefault();
+
+totalItens++;
+document.getElementById("contador").textContent = totalItens;
+
+document.getElementById("mensagem").innerHTML =
+"✅ Item cadastrado com sucesso!";
+
+criarConfetes();
+
+const tipo = document.getElementById("tipoAnuncio").value;
+
+if(tipo === "troca"){
+setTimeout(mostrarNotificacao,4000);
+}
+
+this.reset();
+});
+
+function criarConfetes(){
+const emojis=["🎉","♻️","🌱","💚","✨"];
+for(let i=0;i<35;i++){
+const c=document.createElement("div");
+c.className="confete";
+c.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+c.style.left=Math.random()*100+"vw";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+
+function mostrarNotificacao(){
+const nomes=["João","Maria","Pedro","Ana","Lucas","Julia","Carlos"];
+const nome=nomes[Math.floor(Math.random()*nomes.length)];
+const n=document.getElementById("notificacao");
+n.innerHTML="🔔 "+nome+" aceitou sua troca!";
+n.style.display="block";
+setTimeout(()=>n.style.display="none",5000);
+}
+</script>
+</body>
+</html>
